@@ -32,7 +32,7 @@
 
 <!-- Background music -->
 	<audio id="bg-music" >
-		<source src="/assets/audio/christmas-440431.mp3" type="audio/mpeg" >
+		<source src="christmas.mp3" type="audio/mpeg" >
 		Your browser does not support the audio element.
 	</audio>
 
@@ -105,7 +105,11 @@
             <img src="assets/img/home-pine-tree.png" alt="home image" class="home__pine parallax"
                 data-rellax-speed="-10">
             <img src="assets/img/home-village.png" alt="home image" class="home__village parallax"
-                data-rellax-speed="-10">
+                data-rellax-speed="-10" onclick="playSong()">
+                        <audio id="myAudio" autoplay loop>
+                            <source src="christmas.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
             <img src="assets/img/tree.png" alt="christmas tree" class="home__christmas-tree parallax"
                 data-rellax-speed="-7">
             <img src="assets/img/home-snow.png" alt="home image" class="home__snow parallax">
