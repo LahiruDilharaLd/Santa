@@ -92,11 +92,20 @@
         <section class="home section" id="home">
             <h1 class="home__title">Merry Christmas</h1>
 
-            <img src="assets/img/home-moon.png" alt="home image" class="home__moon parallax" data-rellax-speed="-15" onclick="playSong()">
-                        <audio id="myAudio" autoplay loop>
-                            <source src="christmas.mp3" type="audio/mpeg">
-                            Your browser does not support the audio element.
-                        </audio>
+            
+            <img
+                src="assets/img/home-moon.png"
+                alt="home image"
+                class="home__moon parallax"
+                data-rellax-speed="-15"
+                onclick="playSong()"
+            >
+
+            <audio id="myAudio" loop preload="auto">
+                <source src="christmas.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+
             <img src="assets/img/home-trineo-santa.png" alt="home image" class="home__trineo parallax"
                 data-rellax-speed="-2">
             <img src="assets/img/home-mountain-3.png" alt="home image" class="home__mountain-3 parallax"
@@ -290,6 +299,18 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/audio.js"></script>
     <script src="assets/js/snow.js"></script>
+    <script>
+    function playSong() {
+        const audio = document.getElementById("myAudio");
+
+        // Play only if not already playing
+        if (audio.paused) {
+            audio.play().catch(error => {
+                console.log("Audio playback failed:", error);
+            });
+        }
+    }
+</script>
 </body>
 
 </html>
