@@ -1,192 +1,621 @@
+
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>කාඩ්පත භාවිතය - උපදෙස්</title>
+
+    <title>Christmas Card | Instructions</title>
+
+    <meta name="theme-color" content="#071426">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
         }
-        
+
+        :root {
+            --bg: #071426;
+            --gold: #ffd166;
+            --green: #25c98a;
+            --text: #f1f5f9;
+            --muted: #a6b4c8;
+            --glass: rgba(255,255,255,0.055);
+            --border: rgba(255,255,255,0.12);
+        }
+
         body {
-            background: linear-gradient(135deg, #1a2980, #26d0ce);
-            color: #00ff00;
             min-height: 100vh;
-            padding: 20px;
-            font-weight: bold;
+            padding: 35px 16px;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 10% 5%, rgba(28,112,150,.25), transparent 40%),
+                radial-gradient(ellipse at 90% 85%, rgba(16,125,83,.20), transparent 40%),
+                linear-gradient(145deg, #071426, #10243b 55%, #071426);
+            font-family: 'Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+            font-weight: 500;
         }
-        
+
         .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border: 2px solid #ffd700;
+            max-width: 850px;
+            margin: auto;
         }
-        
-        h1 {
+
+        /* HEADER */
+
+        .header {
             text-align: center;
-            color: #ffd700;
-            margin-bottom: 30px;
-            font-size: 2.5em;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 35px;
         }
-        
-        h2 {
-            color: #ffd700;
-            margin: 25px 0 15px;
-            border-bottom: 2px solid #ffd700;
-            padding-bottom: 5px;
+
+        .christmas-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
         }
-        
-        .step {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-left: 5px solid #ff6b6b;
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-9px); }
         }
-        
-        .step-number {
-            background: #ff6b6b;
+
+        h1 {
+            font-size: clamp(25px, 5vw, 38px);
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .header-line {
+            width: 65px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--green), var(--gold));
+            border-radius: 20px;
+            margin: 20px auto;
+        }
+
+        /* LANGUAGE SELECTOR */
+
+        .language-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
+
+        .language-container {
+            display: flex;
+            gap: 5px;
+            padding: 6px;
+            background: rgba(255,255,255,.07);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            backdrop-filter: blur(15px);
+        }
+
+        .lang-btn {
+            padding: 11px 23px;
+            border: none;
+            border-radius: 40px;
+            background: transparent;
+            color: #b7c4d5;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s ease;
+        }
+
+        .lang-btn:hover {
             color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+        }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: #102039;
+            box-shadow: 0 4px 15px rgba(255,209,102,.2);
+        }
+
+        /* STEP CARDS */
+
+        .steps {
+            display: grid;
+            gap: 22px;
+        }
+
+        .step {
+            position: relative;
+            overflow: hidden;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            transition: transform .3s ease, border-color .3s ease;
+            animation: appear .6s ease both;
+        }
+
+        .step:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,209,102,.4);
+        }
+
+        .step::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(var(--green), var(--gold));
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-bottom: 15px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1eae80, #168d70);
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(37,201,138,.2);
         }
-        
-        .step-img {
-            width: 100%;
-            max-width: 600px;
-            border-radius: 10px;
-            border: 3px solid #ffd700;
-            margin: 15px 0;
-            display: block;
+
+        h2 {
+            color: var(--gold);
+            font-size: 19px;
+            font-weight: 700;
         }
-        
-        p {
-            line-height: 1.6;
-            margin-bottom: 15px;
-            font-size: 1.1em;
+
+        .step p {
+            color: #d2dce9;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 12px;
         }
-        
+
         .highlight {
-            background: #ffd700;
-            color: #1a2980;
-            padding: 2px 8px;
-            border-radius: 5px;
-            font-weight: bold;
+            color: var(--gold);
+            font-weight: 700;
         }
-        
+
+        .step-img {
+            display: block;
+            width: 100%;
+            max-width: 650px;
+            margin: 20px auto 0;
+            border-radius: 13px;
+            border: 1px solid rgba(255,255,255,.15);
+            transition: transform .3s ease;
+        }
+
+        .step-img:hover {
+            transform: scale(1.015);
+        }
+
+        /* NOTE CARD */
+
+        .note {
+            margin-top: 30px;
+            padding: 23px;
+            border: 1px solid rgba(255,209,102,.3);
+            border-radius: 18px;
+            background: rgba(255,209,102,.07);
+        }
+
+        .note p {
+            color: #e4eaf2;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .note p:last-child {
+            margin-bottom: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* HOME BUTTON */
+
         .btn-container {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 35px;
         }
-        
+
         .btn-home {
-            background: linear-gradient(to right, #ff6b6b, #ffd700);
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 1.2em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 30px;
             border-radius: 50px;
-            cursor: pointer;
+            background: linear-gradient(135deg, #1dbb83, #15976c);
+            color: white;
             text-decoration: none;
-            display: inline-block;
-            transition: transform 0.3s, box-shadow 0.3s;
-            font-weight: bold;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(29,187,131,.2);
+            transition: all .3s ease;
         }
-        
+
         .btn-home:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(29,187,131,.35);
         }
-        
-        .note {
-            background: rgba(255, 215, 0, 0.2);
-            border: 1px dashed #ffd700;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 30px;
-            font-style: italic;
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #77899e;
+            font-size: 12px;
         }
-        
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
+
+        .footer span {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 12px;
             }
-            
-            h1 {
-                font-size: 2em;
+
+            .step {
+                padding: 20px 17px;
             }
-            
-            .btn-home {
-                padding: 12px 30px;
-                font-size: 1.1em;
+
+            .lang-btn {
+                padding: 10px 17px;
+                font-size: 12px;
+            }
+
+            h2 {
+                font-size: 17px;
+            }
+
+            .step p, .note p {
+                font-size: 13px;
+            }
+
+            .christmas-icon {
+                font-size: 45px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>🎄 නත්තල් කාඩ්පත භාවිතය 🎅</h1>
-        
-        <div class="step">
-            <div class="step-number">1</div>
-            <h2>පළමු පියවර</h2>
-            <p>මුලින්ම පහලට <span class="highlight">scroll කරන්න</span> "Share Now" බොත්තම දක්නා තුරු.</p>
-            <img src="assets\img\steps\1.png" alt="Step 1" class="step-img">
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="christmas-icon">🎄</div>
+
+        <h1 data-i18n="title">
+            Christmas Card Instructions
+        </h1>
+
+        <p class="subtitle" data-i18n="subtitle">
+            A simple guide to sharing your Christmas wishes.
+        </p>
+
+        <div class="header-line"></div>
+
+    </header>
+
+    <!-- LANGUAGE SELECTOR -->
+
+    <div class="language-wrapper">
+
+        <div class="language-container">
+
+            <button class="lang-btn active"
+                onclick="changeLanguage('en', this)">
+                EN
+            </button>
+
+            <button class="lang-btn"
+                onclick="changeLanguage('si', this)">
+                සිං
+            </button>
+
+            <button class="lang-btn"
+                onclick="changeLanguage('ta', this)">
+                தமிழ்
+            </button>
+
         </div>
-        
-        <div class="step">
-            <div class="step-number">2</div>
-            <h2>දෙවන පියවර</h2>
-            <p><span class="highlight">"Share Now" බොත්තම ඔබන්න</span>. එවිට ඔබේ නම සහ ප්‍රාර්තනාව ඇතුලත් කිරීමට හැකි වින්ඩෝවක් විවෘත වේ.</p>
-            <img src="assets\img\steps\2.png" alt="Step 2" class="step-img">
-        </div>
-        
-        <div class="step">
-            <div class="step-number">3</div>
-            <h2>තෙවන පියවර</h2>
-            <p>ඔබේ කාඩ්පත පුද්ගලීකරණය කරගන්න:</p>
-            <p>1. <span class="highlight">ඔබේ නම</span> ටයිප් කරන්න</p>
-            <p>2. <span class="highlight">ඔබේ ප්‍රාර්තනාව</span> ටයිප් කරන්න</p>
-            <p>3. "Send via WhatsApp" බොත්තම මගින් ඔබේ මිතුරාට/මිතුරියට කාඩ්පත යවන්න</p>
-            <p>4. වෙනත් ඇප් එකකින් යවන්නේ නම් "Copy Link" බොත්තමෙන් ලින්ක් එක කොපි කරගන්න</p>
-            <img src="assets\img\steps\3.png" alt="Step 3" class="step-img">
-        </div>
-        
-                <!--
-        <div class="step">
-            <div class="step-number">4</div>
-            <h2>හතරවන පියවර</h2>
-            <p>නැවත පහලට scroll කර "Celebrate" බොත්තම ඔබන්න. <span class="highlight">එය රහසක් වේ!</span></p>
-            <img src="assets\img\steps\4.png" alt="Step 4" class="step-img">
-        </div>
-        -->
-        
-        <div class="note">
-            <p>💡 <strong>සටහන:</strong> කාඩ්පත යවන විට ඔබේ නම සහ පණිවිඩය ස්වයංක්‍රීයව ඇතුලත් වන අතර ලබන්නාට පුද්ගලීකෘත නත්තල් පණිවිඩයක් ලැබේ.</p>
-            <br>
-            <p>💡 <strong>&lt;Syntax/&gt;</strong> ඔබ සැමට සුභම සුභ නත්තලක් වේවා...!</p>
-        </div>
-        
-        <div class="btn-container">
-            <a href="index.html" class="btn-home">🏠 මුල් පිටුවට ආපසු</a>
-        </div>
+
     </div>
+
+    <!-- INSTRUCTIONS -->
+
+    <main class="steps">
+
+        <!-- STEP 1 -->
+
+        <section class="step">
+
+            <div class="step-header">
+
+                <div class="step-number">01</div>
+
+                <h2 data-i18n="step1">
+                    Step One
+                </h2>
+
+            </div>
+
+            <p data-i18n="step1desc">
+                First, scroll down until you see the "Share Now" button.
+            </p>
+
+            <img src="assets/img/steps/1.png"
+                alt="Step 1"
+                class="step-img">
+
+        </section>
+
+        <!-- STEP 2 -->
+
+        <section class="step">
+
+            <div class="step-header">
+
+                <div class="step-number">02</div>
+
+                <h2 data-i18n="step2">
+                    Step Two
+                </h2>
+
+            </div>
+
+            <p data-i18n="step2desc">
+                Click the "Share Now" button. A window will appear where you can enter your name and greeting message.
+            </p>
+
+            <img src="assets/img/steps/2.png"
+                alt="Step 2"
+                class="step-img">
+
+        </section>
+
+        <!-- STEP 3 -->
+
+        <section class="step">
+
+            <div class="step-header">
+
+                <div class="step-number">03</div>
+
+                <h2 data-i18n="step3">
+                    Step Three
+                </h2>
+
+            </div>
+
+            <p data-i18n="step3intro">
+                Personalize your Christmas card:
+            </p>
+
+            <p data-i18n="step3a">
+                1. Enter your name.
+            </p>
+
+            <p data-i18n="step3b">
+                2. Enter your greeting message.
+            </p>
+
+            <p data-i18n="step3c">
+                3. Click "Send via WhatsApp" to send the card to your friend.
+            </p>
+
+            <p data-i18n="step3d">
+                4. To share using another app, click "Copy Link" to copy the link.
+            </p>
+
+            <img src="assets/img/steps/3.png"
+                alt="Step 3"
+                class="step-img">
+
+        </section>
+
+        <!-- STEP 4 REMAINS HIDDEN -->
+
+    </main>
+
+    <!-- NOTE -->
+
+    <div class="note">
+
+        <p data-i18n="note1">
+            💡 Note: Your name and message will automatically be included when sharing the card, allowing the recipient to receive a personalized Christmas greeting.
+        </p>
+
+        <p data-i18n="note2">
+            💚 &lt;Syntax/&gt; Wishing you all a very Merry Christmas!
+        </p>
+
+    </div>
+
+    <!-- HOME BUTTON -->
+
+    <div class="btn-container">
+
+        <a href="index.html" class="btn-home" data-i18n="home">
+            🏠 Back to Home
+        </a>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        Made with ❤️ by <span>&lt;Syntax/&gt;</span>
+    </footer>
+
+</div>
+
+<script>
+
+const translations = {
+
+    en: {
+        title: "🎄 Christmas Card Instructions 🎅",
+        subtitle: "A simple guide to sharing your Christmas wishes.",
+
+        step1: "Step One",
+        step1desc: 'First, scroll down until you see the "Share Now" button.',
+
+        step2: "Step Two",
+        step2desc: 'Click the "Share Now" button. A window will appear where you can enter your name and greeting message.',
+
+        step3: "Step Three",
+        step3intro: "Personalize your Christmas card:",
+        step3a: "1. Enter your name.",
+        step3b: "2. Enter your greeting message.",
+        step3c: '3. Click "Send via WhatsApp" to send the card to your friend.',
+        step3d: '4. To share using another app, click "Copy Link" to copy the link.',
+
+        note1: "💡 Note: Your name and message will automatically be included when sharing the card, allowing the recipient to receive a personalized Christmas greeting.",
+        note2: "💚 <Syntax/> Wishing you all a very Merry Christmas!",
+
+        home: "🏠 Back to Home"
+    },
+
+    si: {
+        title: "🎄 නත්තල් කාඩ්පත භාවිතය 🎅",
+        subtitle: "ඔබේ නත්තල් සුබපැතුම් බෙදාගන්නා ආකාරය පිළිබඳ සරල මාර්ගෝපදේශයකි.",
+
+        step1: "පළමු පියවර",
+        step1desc: '"Share Now" බොත්තම දකින තුරු පහළට Scroll කරන්න.',
+
+        step2: "දෙවන පියවර",
+        step2desc: '"Share Now" බොත්තම ඔබන්න. ඔබේ නම සහ සුබපැතුම් පණිවිඩය ඇතුළත් කළ හැකි කවුළුවක් විවෘත වේ.',
+
+        step3: "තෙවන පියවර",
+        step3intro: "ඔබේ නත්තල් කාඩ්පත පුද්ගලීකරණය කරගන්න:",
+        step3a: "1. ඔබේ නම ඇතුළත් කරන්න.",
+        step3b: "2. ඔබේ සුබපැතුම් පණිවිඩය ඇතුළත් කරන්න.",
+        step3c: '3. "Send via WhatsApp" බොත්තම ඔබා ඔබේ මිතුරාට හෝ මිතුරියට කාඩ්පත යවන්න.',
+        step3d: '4. වෙනත් ඇප් එකකින් යැවීමට "Copy Link" බොත්තම ඔබා ලින්ක් එක කොපි කරගන්න.',
+
+        note1: "💡 සටහන: කාඩ්පත යවන විට ඔබේ නම සහ පණිවිඩය ස්වයංක්‍රීයව ඇතුළත් වන අතර, ලබන්නාට පුද්ගලීකරණය කළ නත්තල් සුබපැතුමක් ලැබේ.",
+        note2: "💚 <Syntax/> ඔබ සැමට සුබම සුබ නත්තලක් වේවා!",
+
+        home: "🏠 මුල් පිටුවට ආපසු"
+    },
+
+    ta: {
+        title: "🎄 கிறிஸ்துமஸ் வாழ்த்து அட்டை வழிமுறைகள் 🎅",
+        subtitle: "உங்கள் கிறிஸ்துமஸ் வாழ்த்துகளைப் பகிர்வதற்கான எளிய வழிகாட்டி.",
+
+        step1: "முதல் படி",
+        step1desc: '"Share Now" பொத்தானைக் காணும் வரை கீழே Scroll செய்யவும்.',
+
+        step2: "இரண்டாவது படி",
+        step2desc: '"Share Now" பொத்தானை அழுத்தவும். உங்கள் பெயர் மற்றும் வாழ்த்துச் செய்தியை உள்ளிடுவதற்கான ஒரு சாளரம் திறக்கும்.',
+
+        step3: "மூன்றாவது படி",
+        step3intro: "உங்கள் கிறிஸ்துமஸ் அட்டையைத் தனிப்பயனாக்குங்கள்:",
+        step3a: "1. உங்கள் பெயரை உள்ளிடவும்.",
+        step3b: "2. உங்கள் வாழ்த்துச் செய்தியை உள்ளிடவும்.",
+        step3c: '3. உங்கள் நண்பருக்கு அட்டையை அனுப்ப "Send via WhatsApp" பொத்தானை அழுத்தவும்.',
+        step3d: '4. வேறு செயலி மூலம் பகிர "Copy Link" பொத்தானை அழுத்தி இணைப்பை நகலெடுக்கவும்.',
+
+        note1: "💡 குறிப்பு: அட்டையைப் பகிரும்போது உங்கள் பெயரும் செய்தியும் தானாகவே சேர்க்கப்படும். இதன் மூலம் பெறுநர் தனிப்பயனாக்கப்பட்ட கிறிஸ்துமஸ் வாழ்த்தைப் பெறுவார்.",
+        note2: "💚 <Syntax/> உங்கள் அனைவருக்கும் இனிய கிறிஸ்துமஸ் நல்வாழ்த்துகள்!",
+
+        home: "🏠 முகப்புப் பக்கத்திற்குத் திரும்பு"
+    }
+
+};
+
+// LANGUAGE SWITCHER
+
+function changeLanguage(lang, button) {
+
+    const elements = document.querySelectorAll("[data-i18n]");
+
+    elements.forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (translations[lang][key]) {
+            element.textContent = translations[lang][key];
+        }
+
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.documentElement.lang = lang;
+
+    // Update browser font preference
+    document.body.style.fontFamily =
+        lang === "si"
+            ? "'Inter', 'Noto Sans Sinhala', sans-serif"
+            : lang === "ta"
+            ? "'Inter', 'Noto Sans Tamil', sans-serif"
+            : "'Inter', sans-serif";
+
+}
+
+</script>
+
 </body>
 </html>
